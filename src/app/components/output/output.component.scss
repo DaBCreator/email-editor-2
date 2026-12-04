@@ -1,53 +1,9 @@
-/* --- ТЕМЫ --- */
-:host {
-  /* Светлая тема (по умолчанию) */
-  --tb-bg: #ffffff;
-  --tb-surface: #f7f7f7;
-  --tb-surface-alt: #fafafa;       /* фон под кодом */
-  --tb-border: #e2e8f0;
-  --tb-border-strong: #d0d0d0;
-  --tb-text: #333333;
-  --tb-text-muted: #7a7a7a;
-  --tb-accent: #ffdd2d;            /* жёлтый Т-Банк */
-  --tb-accent-hover: #ffcd33;
-  --tb-accent-active: #fab619;
-  --tb-btn-bg: #ffffff;
-  --tb-btn-border: #e0e0e0;
-  --tb-btn-icon: #333333;
-  --tb-error: #f52222;
-  --tb-radius: 8px;
-  --tb-radius-sm: 6px;
-  --tb-font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --tb-font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
-}
-
-/* Тёмная тема */
-:host-context([data-theme="dark"]),
-:host([data-theme="dark"]) {
-  --tb-bg: #1a1a1a;
-  --tb-surface: #2a2a2a;
-  --tb-surface-alt: #222222;
-  --tb-border: #3a3a3a;
-  --tb-border-strong: #4a4a4a;
-  --tb-text: #ffffff;
-  --tb-text-muted: #a0a0a0;
-  --tb-accent: #ffdd2d;
-  --tb-accent-hover: #ffcd33;
-  --tb-accent-active: #fab619;
-  --tb-btn-bg: #2a2a2a;
-  --tb-btn-border: #404040;
-  --tb-btn-icon: #ffffff;
-  --tb-error: #cd2324;
-}
-
 /* --- ОБЩИЕ СТИЛИ --- */
 .output-container {
   display: flex;
   flex-direction: column;
   gap: 8px;
   margin-top: 32px;
-  color: var(--tb-text);
-  font-family: var(--tb-font-ui);
 }
 
 .toolbar {
@@ -64,77 +20,66 @@
 .code-container {
   position: relative;
   width: 100%;
-  height: 750px;
+  height: 750px; /* Фиксированная высота */
   resize: vertical;
-  border: 1px solid var(--tb-border);
-  border-radius: var(--tb-radius-sm);
-  background-color: var(--tb-surface-alt);
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background-color: #fafafa;
   overflow: auto;
+  
   display: flex;
   flex-direction: column;
 }
 
+/* Скроллируемая область с кодом */
 .code-scroll-area {
   flex: 1;
   width: 100%;
-  overflow: auto;
+  overflow: auto;           
   position: relative;
 }
 
+/* Блок с кнопками (Предпросмотр и Копировать) */
 .action-buttons {
   position: absolute;
   top: 12px;
   right: 12px;
   z-index: 10;
   display: flex;
-  gap: 6px;
+  gap: 6px; /* Отступ между кнопками */
 }
 
-/* Кнопки — в стиле Т-Банк (вторичные, с жёлтым акцентом при hover) */
+/* Общие стили для обеих кнопок */
 .action-btn {
-  opacity: 0.8;
-  transition: opacity 0.2s, background-color 0.2s, border-color 0.2s;
+  opacity: 0.7;
+  transition: opacity 0.2s;
   width: 44px !important;
-  height: 44px !important;
+  height: 44px !important; 
   padding: 0 !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  background-color: var(--tb-btn-bg) !important;
-  border: 1px solid var(--tb-btn-border) !important;
-  border-radius: var(--tb-radius-sm) !important;
-  color: var(--tb-btn-icon) !important;
-
+  
   &:hover {
     opacity: 1;
-    border-color: var(--tb-accent) !important;
-    background-color: var(--tb-surface) !important;
-  }
-
-  &:active {
-    background-color: var(--tb-accent) !important;
-    border-color: var(--tb-accent-active) !important;
   }
 }
 
-/* Иконки внутри кнопок */
+/* Принудительно уменьшаем иконку внутри */
 .action-btn ::ng-deep svg {
   width: 20px !important;
   height: 20px !important;
-  fill: currentColor !important;
-  stroke: currentColor !important;
 }
 
-/* Код */
+/* Стили самого кода */
 .preview-mode pre {
   margin: 0;
   padding: 16px;
-  padding-top: 48px;
+  padding-top: 48px; /* Отступ под кнопки */
   min-height: 100%;
   white-space: pre-wrap;
   word-break: break-all;
-  font-family: var(--tb-font-mono);
-  color: var(--tb-text);
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
 }
 
 /* --- РЕЖИМ РЕДАКТИРОВАНИЯ --- */
@@ -143,9 +88,8 @@
   height: 750px;
   resize: vertical;
   overflow: auto;
-  border: 1px solid var(--tb-border);
-  border-radius: var(--tb-radius-sm);
-  background-color: var(--tb-surface-alt);
+  border: 1px solid #444;
+  border-radius: 4px;
 }
 
 #cm-editor-container {
@@ -154,11 +98,8 @@
 
 ::ng-deep .cm-editor {
   height: 100% !important;
-  background-color: var(--tb-surface-alt) !important;
-  color: var(--tb-text) !important;
 }
 
 ::ng-deep .cm-scroller {
   overflow: auto !important;
-  font-family: var(--tb-font-mono) !important;
 }
