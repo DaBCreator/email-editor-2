@@ -62,7 +62,7 @@ export class InputComponent {
       isOpen: true,
       items: [
         { component: PreheaderComponent, name: 'Preheader', height: 1 },
-        { component: ImageComponent, name: 'Image - название файла изображения', height: 1 },
+        { component: ImageComponent, name: 'Image (картинка мейла)', height: 1 },
         { component: HeaderTitleComponent, name: 'HeaderTitle', height: 1 },
         { component: HeaderTextComponent, name: 'HeaderText', height: 1 },
         { component: HeaderEndComponent, name: 'Обязательный блок после хедера', height: 1 },
@@ -79,11 +79,11 @@ export class InputComponent {
       name: 'Футеры',
       isOpen: true,
       items: [
-        { component: FooterOneComponent, name: 'Футер 1. Т-Банк + лого', height: 1 },
-        { component: FooterTwoComponent, name: 'Футер 2. Т-Банк + Отписаться + Условия', height: 1 },
-        { component: FooterThreeComponent, name: 'Футер 3. Т-Банк + Отписаться', height: 1 },
-        { component: FooterFourComponent, name: 'Футер 4. Т-Банк + Условия', height: 1 },
-        { component: FooterFiveComponent, name: 'Футер 5. Т-Банк + Инвест рекоменд + условия', height: 1 },
+        { component: FooterOneComponent, name: 'Футер 1. Лого Т-Банк', height: 1 },
+        { component: FooterThreeComponent, name: 'Футер 2. Лого Т-Банк + Отписаться', height: 1 },
+        { component: FooterTwoComponent, name: 'Футер 3. Лого Т-Банк + Отписаться + Условия', height: 1 },
+        { component: FooterFourComponent, name: 'Футер 4. Лого Т-Банк + Условия', height: 1 },
+        { component: FooterFiveComponent, name: 'Футер 5. Лого Т-Банк + Инвест рекоменд + условия', height: 1 },
       ] as IComponent[]
     },
     {
