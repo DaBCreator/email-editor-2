@@ -25,26 +25,10 @@ const patterns: { pattern: RegExp, replaceWith: string }[] = [
   { pattern: /(?<!&nbsp;) млрд/g, replaceWith: "&nbsp;млрд" },
   { pattern: /(?<!&nbsp;) год/g, replaceWith: "&nbsp;год" },
 
-  // ─── Союзы и предлоги 3+ символов ───
-  // Универсальные: сохраняют регистр первой буквы через (Б|б)
-  { pattern: /(?<!&nbsp;)(\s|^)(Д|д)ля(\s)/g,   replaceWith: "$1$2ля&nbsp;" },
-  { pattern: /(?<!&nbsp;)(\s|^)(И|и)ли(\s)/g,   replaceWith: "$1$2ли&nbsp;" },
-  { pattern: /(?<!&nbsp;)(\s|^)(П|п)ри(\s)/g,   replaceWith: "$1$2ри&nbsp;" },
-  { pattern: /(?<!&nbsp;)(\s|^)(П|п)од(\s)/g,   replaceWith: "$1$2од&nbsp;" },
-  { pattern: /(?<!&nbsp;)(\s|^)(Н|н)ад(\s)/g,   replaceWith: "$1$2ад&nbsp;" },
-  { pattern: /(?<!&nbsp;)(\s|^)(Б|б)ез(\s)/g,   replaceWith: "$1$2ез&nbsp;" },
-  { pattern: /(?<!&nbsp;)(\s|^)(П|п)ро(\s)/g,   replaceWith: "$1$2ро&nbsp;" },
-  { pattern: /(?<!&nbsp;)(\s|^)(Ч|ч)ерез(\s)/g, replaceWith: "$1$2ерез&nbsp;" },
-  { pattern: /(?<!&nbsp;)(\s|^)(Е|е)сли(\s)/g,  replaceWith: "$1$2сли&nbsp;" },
-  { pattern: /(?<!&nbsp;)(\s|^)(Ч|ч)тобы(\s)/g, replaceWith: "$1$2тобы&nbsp;" },
-  { pattern: /(?<!&nbsp;)(\s|^)(Ч|ч)то(\s)/g,   replaceWith: "$1$2то&nbsp;" },
-  { pattern: /(?<!&nbsp;)(\s|^)(К|к)ак(\s)/g,   replaceWith: "$1$2ак&nbsp;" },
-
   // ─── Устойчивые сочетания ───
   { pattern: /(?<!&nbsp;)так как/gi,         replaceWith: "так&nbsp;как" },
   { pattern: /(?<!&nbsp;)так же/gi,          replaceWith: "так&nbsp;же" },
   { pattern: /(?<!&nbsp;)то есть/gi,         replaceWith: "то&nbsp;есть" },
-  { pattern: /(?<!&nbsp;)в том числе/gi,     replaceWith: "в&nbsp;том&nbsp;числе" },
   { pattern: /(?<!&nbsp;)по мере/gi,         replaceWith: "по&nbsp;мере" },
   { pattern: /(?<!&nbsp;)в течение/gi,       replaceWith: "в&nbsp;течение" },
   { pattern: /(?<!&nbsp;)в продолжение/gi,   replaceWith: "в&nbsp;продолжение" },
